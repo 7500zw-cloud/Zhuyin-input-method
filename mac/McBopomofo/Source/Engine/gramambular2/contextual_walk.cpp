@@ -285,6 +285,10 @@ ReadingGrid::WalkResult Walk(const ReadingGrid& grid, const ContextModel& model,
           if (k > 0 && !model.canRank(unigrams[k].value())) {
             continue;
           }
+          if (unigrams.size() > 1 &&
+              std::abs(unigrams[k].score() - options.macroScore) < 1e-9) {
+            continue;
+          }
           double prior = options.unigramWeight * unigrams[k].score();
           if (unigrams[k].score() == 0 && model.canRank(unigrams[k].value())) {
             prior += options.userPhraseBonus;
