@@ -62,6 +62,10 @@ struct ContextualWalkOptions {
   // 385 -> 394; larger penalties were worse overall.
   double rareReadingScore = -6.8;
   double rareReadingPenalty = -2.0;
+  // Unigrams with exactly this score are macros (昨天 -> today's date). The
+  // walk never picks them when the node has another value; they stay in the
+  // candidate list.
+  double macroScore = -8.0;
   std::unordered_map<std::string, double> valueBonuses = {
       {"試試", 2.5},
       // 跟 alone (ㄍㄣ) or after a comma: 根 wins there because of 根據 and

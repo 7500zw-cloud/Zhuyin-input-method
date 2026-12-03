@@ -69,6 +69,13 @@ int main(int argc, char* argv[]) {
     lm->setNasalFinalTolerance(
         true, nasalPenalty != nullptr ? std::stod(nasalPenalty) : -8.0);
   }
+  // MACRO_DATES=1 expands every macro to a fixed date, as the input method
+  // expands 昨天 to yesterday's date, so macros take part in the walk.
+  if (const char* m = std::getenv("MACRO_DATES"); m != nullptr && m[0] == '1') {
+    lm->setMacroConverter([](const std::string& v) {
+      return v.rfind("MACRO@", 0) == 0 ? std::string("2026年12月2日") : v;
+    });
+  }
   if (!lm->isDataModelLoaded()) {
     std::cerr << "cannot load " << argv[1] << "\n";
     return 1;
